@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocadoraVeiculos – Experimente o melhor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Locadora">
+      LocadoraVeículos
+    </a>
+
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='compactos') }}">Compactos</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='suvs') }}">SUVs</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='esportivos') }}">Esportivos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+  <!-- Banner Promocional -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Encontre o carro perfeito para cada momento</h1>
+      <p>Dos compactos econômicos aos esportivos premium, a LocadoraVeiculos tem o que você procura.</p>
+      <a href="{{ url_for('ver_categoria', categoria_nome='esportivos') }}" class="btn-hero">🚘 Experimente o luxo</a>
+    </div>
+  </section>
+
+  <!-- Destaque Premium -->
+  <section class="promo-banner">
+    <p>✨ Viva a emoção de dirigir um <strong>esportivo premium</strong>. Teste o Mustang hoje mesmo!</p>
+  </section>
+
+  <!-- Categorias de veículos -->
+  <main class="page-main">
+    <h2 class="page-title">Nossas Categorias</h2>
+    <div class="categorias">
+      {% for categoria in categorias %}
+        <a href="{{ url_for('ver_categoria', categoria_nome=categoria) }}" class="categoria-card">
+          <div class="card-body">
+            <h3>{{ categoria|capitalize }}</h3>
+            <p>Confira os modelos disponíveis</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 LocadoraVeiculos. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
