@@ -40,6 +40,12 @@
 
   <!-- Categorias de veículos -->
   <main class="page-main">
+    <!-- Recomendações (MVP IA) -->
+    <section id="recommendations" class="recommendations" style="padding:1rem; background:#f9f9f9; margin-bottom:1rem;">
+      <h2>Recomendado para você</h2>
+      <div id="recommendations-list" class="rec-list">Carregando recomendações...</div>
+    </section>
+
     <h2 class="page-title">Nossas Categorias</h2>
     <div class="categorias">
       {% for categoria in categorias %}
@@ -52,6 +58,35 @@
       {% endfor %}
     </div>
   </main>
+
+  <script>
+    // Chamado ao endpoint /api/recommendations para preencher o bloco de recomendações
+    fetch('/api/recommendations')
+      .then(resp => resp.json())
+      .then(data => {
+        const list = document.getElementById('recommendations-list');
+        list.innerHTML = '';
+        const recs = data.recommendations || [];
+        if (!recs.length) {
+          list.innerText = 'Nenhuma recomendação no momento.';
+          return;
+        }
+        recs.forEach(r => {
+          const a = document.createElement('a');
+          a.href = `/checkout/${r.id}`;
+          a.className = 'rec-card';
+          a.style = 'display:inline-block; margin:0.5rem; padding:0.5rem; border:1px solid #ddd; text-decoration:none; color:inherit; width:200px; vertical-align:top;';
+          a.innerHTML = `<img src="${'/static/img/' + r.foto}" alt="${r.nome}" style="width:100%; height:110px; object-fit:cover;">` +
+                        `<div style="padding:0.25rem"><strong>${r.nome}</strong><p style="margin:0.25rem 0;">R$ ${r.valor.toFixed(2)}</p><small>${r.motivo}</small></div>`;
+          list.appendChild(a);
+        });
+      })
+      .catch(err => {
+        const list = document.getElementById('recommendations-list');
+        if (list) list.innerText = 'Erro ao carregar recomendações.';
+        console.error('Rec error', err);
+      });
+  </script>
 
   <footer class="site-footer">
     <p>© 2025 LocadoraVeiculos. Todos os direitos reservados.</p>

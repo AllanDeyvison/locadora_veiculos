@@ -33,6 +33,56 @@
             <p>Pronto para alugar?</p>
             <button class="btn-confirmar">Confirmar Aluguel</button>
         </div>
+                <!-- Recomendações relacionadas (MVP IA) -->
+                <aside id="checkout-recommendations" class="recommendations-aside" data-vehicle-id="{{ veiculo.id }}">
+                    <h3>Outras opções que podem te interessar</h3>
+                    <div id="checkout-rec-list" class="rec-list">Carregando...</div>
+                </aside>
     </main>
+
+    <script>
+    (function(){
+        // Leitura do id do veículo a partir do atributo data-vehicle-id do aside
+        const aside = document.getElementById('checkout-recommendations');
+        const raw = aside ? aside.dataset.vehicleId : null;
+        const vid = raw ? parseInt(raw, 10) : null;
+        const query = vid ? `?vehicle_id=${vid}` : '';
+
+        const container = document.getElementById('checkout-rec-list');
+        if (!container) return;
+
+        fetch(`/api/recommendations${query}`)
+            .then(r => {
+                if (!r.ok) throw new Error('Network response was not ok');
+                return r.json();
+            })
+            .then(data => {
+                container.innerHTML = '';
+                const recs = data.recommendations || [];
+                if (!recs.length) {
+                    container.innerText = 'Nenhuma recomendação.';
+                    return;
+                }
+                recs.forEach(r => {
+                    const a = document.createElement('a');
+                    a.className = 'rec-item';
+                    a.href = `/checkout/${r.id}`;
+                    a.innerHTML = `\
+                        <img src="${'/static/img/' + r.foto}" alt="${r.nome}">\
+                        <div class="rec-info">\
+                          <strong>${r.nome}</strong>\
+                          <div>R$ ${r.valor.toFixed(2)}</div>\
+                          <small>${r.motivo}</small>\
+                        </div>`;
+                    container.appendChild(a);
+                });
+            })
+            .catch(err => {
+                if (container) container.innerText = 'Erro ao carregar recomendações.';
+                console.error('Erro ao buscar recomendações:', err);
+            });
+    })();
+    </script>
+
 </body>
 </html>

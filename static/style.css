@@ -383,3 +383,63 @@ header h1 {
   transform: scale(1.03);
   transition: transform 0.3s ease;
 }
+
+/* ======================= */
+/* RECOMENDAÇÕES (cards)  */
+/* ======================= */
+.recommendations-aside {
+  background: linear-gradient(180deg, #f8fbff, #ffffff);
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(67,105,146,0.08);
+  margin-top: 20px;
+}
+.recommendations-aside h3 {
+  margin-top: 0;
+  color: #254a63;
+  font-size: 1.05rem;
+}
+.rec-list {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.rec-item {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px;
+  width: 240px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.rec-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.rec-item img {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.rec-info {
+  display: flex;
+  flex-direction: column;
+}
+.rec-info strong {
+  color: #254a63;
+}
+.rec-info small {
+  color: #666;
+}
+
+@media (max-width: 520px) {
+  .rec-item { width: 100%; }
+  .rec-list { flex-direction: column; }
+}
