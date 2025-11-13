@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LocadoraVeiculos – Experimente o melhor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "u5mxk671xh");
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Locadora">
+      LocadoraVeículos
+    </a>
+
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='compactos') }}">Compactos</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='suvs') }}">SUVs</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='esportivos') }}">Esportivos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+  <!-- Banner Promocional -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Encontre o carro perfeito para cada momento</h1>
+      <p>Dos compactos econômicos aos esportivos premium, a LocadoraVeiculos tem o que você procura.</p>
+      <a href="{{ url_for('ver_categoria', categoria_nome='esportivos') }}" class="btn-hero">🚘 Experimente o luxo</a>
+    </div>
+  </section>
+
+  <!-- Destaque Premium -->
+  <section class="promo-banner">
+    <p>✨ Viva a emoção de dirigir um <strong>esportivo premium</strong>. Teste o Mustang hoje mesmo!</p>
+  </section>
+
+  <!-- Categorias de veículos -->
+  <main class="page-main">
+    <!-- Recomendações (MVP IA) -->
+    <section id="recommendations" class="recommendations" style="padding:1rem; background:#f9f9f9; margin-bottom:1rem;">
+      <h2>Recomendado para você</h2>
+      <div id="recommendations-list" class="rec-list">Carregando recomendações...</div>
+    </section>
+
+    <h2 class="page-title">Nossas Categorias</h2>
+    <div class="categorias">
+      {% for categoria in categorias %}
+        <a href="{{ url_for('ver_categoria', categoria_nome=categoria) }}" class="categoria-card">
+          <div class="card-body">
+            <h3>{{ categoria|capitalize }}</h3>
+            <p>Confira os modelos disponíveis</p>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </main>
+
+  <script>
+    // Chamado ao endpoint /api/recommendations para preencher o bloco de recomendações
+    fetch('/api/recommendations')
+      .then(resp => resp.json())
+      .then(data => {
+        const list = document.getElementById('recommendations-list');
+        list.innerHTML = '';
+        const recs = data.recommendations || [];
+        if (!recs.length) {
+          list.innerText = 'Nenhuma recomendação no momento.';
+          return;
+        }
+        recs.forEach(r => {
+          const a = document.createElement('a');
+          a.href = `/checkout/${r.id}`;
+          a.className = 'rec-card';
+          a.style = 'display:inline-block; margin:0.5rem; padding:0.5rem; border:1px solid #ddd; text-decoration:none; color:inherit; width:200px; vertical-align:top;';
+          a.innerHTML = `<img src="${'/static/img/' + r.foto}" alt="${r.nome}" style="width:100%; height:110px; object-fit:cover;">` +
+                        `<div style="padding:0.25rem"><strong>${r.nome}</strong><p style="margin:0.25rem 0;">R$ ${r.valor.toFixed(2)}</p><small>${r.motivo}</small></div>`;
+          list.appendChild(a);
+        });
+      })
+      .catch(err => {
+        const list = document.getElementById('recommendations-list');
+        if (list) list.innerText = 'Erro ao carregar recomendações.';
+        console.error('Rec error', err);
+      });
+  </script>
+
+  <footer class="site-footer">
+    <p>© 2025 LocadoraVeiculos. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

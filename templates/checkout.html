@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="#" onclick="window.history.back()" class="back-link">← Voltar</a>
+        <nav class="menu-superior">
+            <ul>
+                <li><a href="{{ url_for('index') }}">Aluguel de Carro</a></li>
+                <li><a href="#">Seminovos</a></li>
+                <li><a href="#">Carros por Assinatura</a></li>
+            </ul>
+        </nav>
+        <h1>Checkout do Veículo</h1>
+    </header>
+    <main>
+        <div class="checkout-box">
+            <h2>Você selecionou: {{ veiculo.nome }}</h2>
+    <img src="{{ url_for('static', filename='img/' + veiculo.foto) }}" alt="Foto do {{ veiculo.nome }}" class="checkout-foto">
+    <p><strong>Valor diário:</strong> R$ {{ "%.2f"|format(veiculo.valor) }}</p>
+            <p><strong>Valor diário:</strong> R$ {{ "%.2f"|format(veiculo.valor) }}</p>
+            <h3>Opcionais:</h3>
+            <ul>
+                {% for opcional in veiculo.opcionais %}
+                    <li>{{ opcional }}</li>
+                {% endfor %}
+            </ul>
+            <p>Pronto para alugar?</p>
+            <button class="btn-confirmar">Confirmar Aluguel</button>
+        </div>
+                <!-- Recomendações relacionadas (MVP IA) -->
+                <aside id="checkout-recommendations" class="recommendations-aside" data-vehicle-id="{{ veiculo.id }}">
+                    <h3>Outras opções que podem te interessar</h3>
+                    <div id="checkout-rec-list" class="rec-list">Carregando...</div>
+                </aside>
+    </main>
+
+    <script>
+    (function(){
+        // Leitura do id do veículo a partir do atributo data-vehicle-id do aside
+        const aside = document.getElementById('checkout-recommendations');
+        const raw = aside ? aside.dataset.vehicleId : null;
+        const vid = raw ? parseInt(raw, 10) : null;
+        const query = vid ? `?vehicle_id=${vid}` : '';
+
+        const container = document.getElementById('checkout-rec-list');
+        if (!container) return;
+
+        fetch(`/api/recommendations${query}`)
+            .then(r => {
+                if (!r.ok) throw new Error('Network response was not ok');
+                return r.json();
+            })
+            .then(data => {
+                container.innerHTML = '';
+                const recs = data.recommendations || [];
+                if (!recs.length) {
+                    container.innerText = 'Nenhuma recomendação.';
+                    return;
+                }
+                recs.forEach(r => {
+                    const a = document.createElement('a');
+                    a.className = 'rec-item';
+                    a.href = `/checkout/${r.id}`;
+                    a.innerHTML = `\
+                        <img src="${'/static/img/' + r.foto}" alt="${r.nome}">\
+                        <div class="rec-info">\
+                          <strong>${r.nome}</strong>\
+                          <div>R$ ${r.valor.toFixed(2)}</div>\
+                          <small>${r.motivo}</small>\
+                        </div>`;
+                    container.appendChild(a);
+                });
+            })
+            .catch(err => {
+                if (container) container.innerText = 'Erro ao carregar recomendações.';
+                console.error('Erro ao buscar recomendações:', err);
+            });
+    })();
+    </script>
+
+</body>
+</html>

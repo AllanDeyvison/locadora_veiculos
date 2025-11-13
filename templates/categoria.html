@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ categoria|capitalize }} – LocadoraVeiculos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Cabeçalho -->
+  <header class="site-header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Locadora">
+      LocadoraVeículos
+    </a>
+
+    <nav class="nav-bar">
+      <ul>
+        <li><a href="{{ url_for('index') }}">Início</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='compactos') }}">Compactos</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='suvs') }}">SUVs</a></li>
+        <li><a href="{{ url_for('ver_categoria', categoria_nome='esportivos') }}">Esportivos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <!-- Hero específico da categoria -->
+  <section class="hero" style="padding: 60px 20px;">
+    <div class="hero-content">
+      <h1>{{ categoria|capitalize }}</h1>
+      <p>Escolha o veículo ideal da categoria <strong>{{ categoria }}</strong> e viaje com conforto e segurança.</p>
+    </div>
+  </section>
+
+  <!-- Promo especial se for esportivos -->
+  {% if categoria == 'esportivos' %}
+  <section class="promo-banner">
+    <p>🔥 Aproveite: conheça nossa linha <strong>Premium</strong> e viva a emoção de dirigir um esportivo de luxo!</p>
+  </section>
+  {% endif %}
+
+  <!-- Lista de veículos -->
+  <main class="page-main">
+    <h2 class="page-title">Modelos disponíveis</h2>
+    <div class="lista-veiculos">
+      {% for veiculo in veiculos %}
+      <div class="veiculo-card">
+        {% if veiculo.premium %}
+          <span class="premium-badge">⭐ Premium</span>
+        {% endif %}
+        <img src="{{ url_for('static', filename='img/' + veiculo.foto) }}" alt="{{ veiculo.nome }}" class="veiculo-foto">
+        <div class="card-body">
+          <h3 class="veiculo-nome">{{ veiculo.nome }}</h3>
+          <p class="veiculo-valor">
+            <span class="valor-destaque">R$ {{ "%.2f"|format(veiculo.valor) }}</span> / dia
+          </p>
+          <ul class="mini-benefits">
+            {% for opcional in veiculo.opcionais %}
+              <li>{{ opcional }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        {% if veiculo.premium %}
+          <a href="{{ url_for('checkout', veiculo_id=veiculo.id) }}" class="btn-premium">Experimente o luxo – Alugue agora</a>
+        {% else %}
+          <a href="{{ url_for('checkout', veiculo_id=veiculo.id) }}" class="btn-alugar">Alugar</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <p>© 2025 LocadoraVeiculos. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

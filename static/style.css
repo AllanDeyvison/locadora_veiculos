@@ -1,0 +1,445 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #436992;
+    color: #333;
+}
+
+header {
+    background-color: #436992;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.back-link {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+main {
+    padding: 20px;
+    max-width: 960px;
+    margin: 20px auto;
+}
+
+h1, h2, h3 {
+    color: #333;
+    text-align: center;
+}
+
+.categorias, .lista-veiculos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.categoria-card, .veiculo-card, .checkout-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.categoria-card {
+    text-decoration: none;
+    color: 07bff;
+    font-size: 1.5em;
+    font-weight: bold;
+    transition: transform 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+}
+
+.categoria-card:hover {
+    transform: translateY(-5px);
+    background-color: #e9ecef;
+}
+
+.veiculo-card h3 {
+    color: #436992;
+}
+
+.veiculo-card ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 10px 0;
+    text-align: left;
+}
+
+.veiculo-card li {
+    background-color: #e9ecef;
+    margin: 5px 0;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.btn-alugar, .btn-confirmar {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn-confirmar {
+    background-color: #436992;
+}
+
+.btn-alugar:hover, .btn-confirmar:hover {
+    opacity: 0.9;
+}
+
+.checkout-box {
+    text-align: left;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+/* Estilos para o menu superior */
+.menu-superior {
+    background-color: #333;
+    padding: 10px 0;
+}
+
+.menu-superior ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.menu-superior li {
+    display: inline-block;
+}
+
+.menu-superior a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu-superior a:hover {
+    background-color: #575757;
+}
+
+/* Ajuste do cabeçalho para acomodar o menu */
+header {
+    background-color: #436992;
+    color: white;
+    padding: 20px 20px 0; /* Ajuste o padding para não sobrepor o menu */
+    text-align: center;
+    position: relative;
+}
+
+header h1 {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.promo-banner {
+    background: linear-gradient(90deg, #f7e0b2, #f5c56a);
+    text-align: center;
+    color: #111;
+    font-weight: 600;
+    padding: 10px;
+    border-bottom: 2px solid #c6862f;
+}
+.btn-premium {
+    background: linear-gradient(90deg, #c6862f, #d8a748);
+    color: #fff;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(120deg, #436992, #436992);
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+}
+.hero-content h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+.hero-content p {
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  font-size: 1.1rem;
+}
+.btn-hero {
+  background: #fff;
+  color: #0a58ca;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+  transition: all 0.2s ease-in-out;
+}
+.btn-hero:hover {
+  background: #f1f1f1;
+  transform: translateY(-3px);
+}
+
+/* Promo banner */
+.promo-banner {
+  background: linear-gradient(90deg, #f7e0b2, #f5c56a);
+  text-align: center;
+  color: #111;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 2px solid #c6862f;
+}
+
+/* Categoria cards */
+.categoria-card {
+  text-decoration: none;
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  transition: all 0.2s ease-in-out;
+  text-align: center;
+}
+.categoria-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+.categoria-card h3 {
+  color: #0a58ca;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* ========================= */
+/* NAVBAR MODERNA CORRIGIDA */
+/* ========================= */
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #436992;
+  text-decoration: none;
+}
+.logo img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+/* Navbar */
+.nav-bar ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-bar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-bar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: #436992;
+  transition: width 0.3s ease;
+}
+
+.nav-bar a:hover {
+  color: #436992;
+  transform: translateY(-2px);
+}
+.nav-bar a:hover::after {
+  width: 100%;
+}
+
+/* Botão Entrar */
+.header-actions .btn-login {
+  background: #436992;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.3s, transform 0.2s;
+  white-space: nowrap;
+}
+.header-actions .btn-login:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Responsividade */
+@media (max-width: 850px) {
+  .nav-bar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+/* ======================= */
+/* IMAGENS DOS VEÍCULOS    */
+/* ======================= */
+.veiculo-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden; /* evita que imagem “vaze” do card */
+}
+
+.veiculo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* FOTO DO CARRO */
+.veiculo-foto {
+  width: 100%;
+  height: 180px; /* altura uniforme */
+  object-fit: cover; /* mantém proporção, corta o excesso */
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Em telas grandes, pode ficar um pouco mais alto */
+@media (min-width: 1000px) {
+  .veiculo-foto {
+    height: 200px;
+  }
+}
+
+/* Em celulares, reduz a altura */
+@media (max-width: 520px) {
+  .veiculo-foto {
+    height: 160px;
+  }
+}
+.veiculo-card:hover .veiculo-foto {
+  transform: scale(1.03);
+  transition: transform 0.3s ease;
+}
+
+/* ======================= */
+/* RECOMENDAÇÕES (cards)  */
+/* ======================= */
+.recommendations-aside {
+  background: linear-gradient(180deg, #f8fbff, #ffffff);
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(67,105,146,0.08);
+  margin-top: 20px;
+}
+.recommendations-aside h3 {
+  margin-top: 0;
+  color: #254a63;
+  font-size: 1.05rem;
+}
+.rec-list {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.rec-item {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px;
+  width: 240px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.rec-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.rec-item img {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.rec-info {
+  display: flex;
+  flex-direction: column;
+}
+.rec-info strong {
+  color: #254a63;
+}
+.rec-info small {
+  color: #666;
+}
+
+@media (max-width: 520px) {
+  .rec-item { width: 100%; }
+  .rec-list { flex-direction: column; }
+}
